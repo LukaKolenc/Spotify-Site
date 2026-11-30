@@ -1,0 +1,311 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #ffffff;
+  background: #000;
+}
+
+/* Ozadje: nočno nebo (mere v vw in %, zato se ne povečajo s povečavo strani) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle max(1px, 0.1vw) at 12% 14%, #fff, transparent),
+    radial-gradient(circle max(1px, 0.07vw) at 39% 61%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(circle max(1px, 0.1vw) at 61% 25%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(circle max(1px, 0.07vw) at 31% 76%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(circle max(1px, 0.13vw) at 40% 61%, rgba(30, 215, 96, 0.9), transparent),
+    radial-gradient(ellipse 60% 55% at 15% 105%, rgba(30, 215, 96, 0.35), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 90% 0%, rgba(110, 70, 220, 0.30), transparent 70%),
+    linear-gradient(to bottom, #0b1020 0%, #050507 100%);
+  background-size:
+    12vw 14.6vw,
+    16vw 13.7vw,
+    18vw 16.7vw,
+    13vw 15.5vw,
+    23.4vw 21.6vw,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-repeat: repeat, repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Meni ---------- */
+.meni {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background: rgba(5, 5, 7, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.meni-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.meni-povezave {
+  display: flex;
+  gap: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #a7a7a7;
+}
+
+.meni-povezave a:hover {
+  color: #1ed760;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 96px 24px 80px;
+  text-align: center;
+}
+
+.hero-logo {
+  width: 160px;
+  height: 160px;
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  margin-bottom: 20px;
+  font-size: 64px;
+}
+
+.hero-opis {
+  max-width: 560px;
+  margin-bottom: 36px;
+  font-size: 19px;
+  color: #c9c9c9;
+}
+
+/* ---------- Gumb ---------- */
+.gumb {
+  display: inline-block;
+  padding: 14px 36px;
+  font-weight: 700;
+  color: #000;
+  background: #1ed760;
+  border-radius: 500px;
+  transition: transform 0.1s, background 0.15s;
+}
+
+.gumb:hover {
+  background: #3be477;
+  transform: scale(1.04);
+}
+
+.gumb:active {
+  background: #169c46;
+  transform: scale(0.98);
+}
+
+.gumb:focus-visible,
+.meni a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- Razdelki ---------- */
+.razdelek {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  scroll-margin-top: 60px;
+}
+
+.razdelek h2 {
+  margin-bottom: 32px;
+  font-size: 40px;
+  text-align: center;
+}
+
+.o-nas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  font-size: 17px;
+  color: #c9c9c9;
+}
+
+/* ---------- Kartice ---------- */
+.kartice {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.kartica {
+  padding: 24px;
+  background: rgba(18, 18, 18, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.kartica:hover {
+  border-color: #1ed760;
+  transform: translateY(-4px);
+}
+
+.kartica-st {
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1ed760;
+}
+
+.kartica h3 {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+
+.kartica p {
+  font-size: 15px;
+  color: #a7a7a7;
+}
+
+/* ---------- Številke ---------- */
+.stevilke {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+
+.stevilka {
+  padding: 32px 16px;
+  border-top: 2px solid #1ed760;
+  background: rgba(18, 18, 18, 0.82);
+  border-radius: 0 0 12px 12px;
+}
+
+.stevilka-vrednost {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #1ed760;
+}
+
+.stevilka-opis {
+  color: #a7a7a7;
+}
+
+/* ---------- Poziv ---------- */
+.poziv {
+  text-align: center;
+}
+
+.poziv p {
+  margin-bottom: 28px;
+  color: #c9c9c9;
+}
+
+/* ---------- Noga ---------- */
+.noga {
+  padding: 32px 16px;
+  font-size: 13px;
+  text-align: center;
+  color: #6a6a6a;
+  border-top: 1px solid #292929;
+}
+
+/* ---------- Tablica ---------- */
+@media (max-width: 900px) {
+  .kartice {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .o-nas {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* ---------- Telefon ---------- */
+@media (max-width: 560px) {
+  .meni {
+    padding: 12px 16px;
+  }
+
+  .meni-povezave {
+    display: none;
+  }
+
+  .hero {
+    padding: 56px 20px 48px;
+  }
+
+  .hero-logo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .razdelek {
+    padding: 48px 20px;
+  }
+
+  .razdelek h2 {
+    font-size: 32px;
+  }
+
+  .kartice,
+  .stevilke {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
